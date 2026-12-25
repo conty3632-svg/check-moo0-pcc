@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตรวจสอบรายชื่อคัดกรอง NCD นอกเขต (หมู่ 0) - รวม 7 ทีม</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+      background-color: #fffaf5;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.06) 0%, transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(16, 185, 129, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 35%);
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+    .festive-header {
+      background: linear-gradient(125deg, #c81e3a 0%, #dc2626 42%, #0f766e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .festive-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    .gold-stripe {
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f59e0b 0px, #f59e0b 14px,
+        #fef3c7 14px, #fef3c7 22px,
+        #10b981 22px, #10b981 36px,
+        #fef3c7 36px, #fef3c7 44px
+      );
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen pb-20">
+  <!-- Header -->
+  <header class="festive-header text-white shadow-lg sticky top-0 z-20">
+    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3 relative z-10">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-amber-200 shadow-md shrink-0 bg-amber-50 flex items-center justify-center overflow-hidden">
+          <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="การ์ตูน อสม. ธีมคริสต์มาส">
+            <circle cx="60" cy="60" r="56" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M26 112 C28 89 42 82 60 82 C78 82 92 89 94 112 Z" fill="#93C5FD" stroke="#3B82F6" stroke-width="2"/>
+            <path d="M51 82 L60 93 L69 82" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+            <circle cx="74" cy="98" r="7" fill="#FFFFFF"/>
+            <path d="M74 94 V102 M70 98 H78" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="24" fill="#FDE2C8" stroke="#92400E" stroke-width="2"/>
+            <path d="M36 56 C36 42 46 35 60 35 C74 35 84 42 84 56 C80 49 72 47 60 47 C48 47 40 49 36 56 Z" fill="#5C3A21"/>
+            <circle cx="51" cy="60" r="3.2" fill="#3B2314"/>
+            <circle cx="69" cy="60" r="3.2" fill="#3B2314"/>
+            <circle cx="52" cy="59" r="1" fill="#FFFFFF"/>
+            <circle cx="70" cy="59" r="1" fill="#FFFFFF"/>
+            <ellipse cx="44" cy="66" rx="4" ry="2.2" fill="#FCA5A5" opacity="0.75"/>
+            <ellipse cx="76" cy="66" rx="4" ry="2.2" fill="#FCA5A5" opacity="0.75"/>
+            <path d="M53 69 Q60 76 67 69" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M34 45 C40 20 68 14 84 32 C88 37 91 44 93 50 L82 47 C74 38 48 38 34 45 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+            <rect x="31" y="40" width="56" height="10" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <circle cx="94" cy="51" r="6.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <polygon points="22,36 24,41 29,41 25,44 26,49 22,46 18,49 19,44 15,41 20,41" fill="#F59E0B"/>
+            <polygon points="98,28 100,32 104,32 101,34 102,38 98,36 94,38 95,34 92,32 96,32" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-amber-100 mb-1">
+            <span>🎄</span>
+            <span>สุขสันต์คริสต์มาส &amp; ปีใหม่ • รวมพลัง 7 ทีม</span>
+            <span>✨</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-bold leading-snug drop-shadow-sm">
+            ตรวจสอบรายชื่อคัดกรอง NCD นอกเขต (หมู่ 0)
+          </h1>
+        </div>
+      </div>
+      <button id="refreshBtn" type="button" class="text-xs font-semibold bg-white/20 hover:bg-white/30 border border-white/30 px-3 py-1.5 rounded-xl transition shrink-0">
+        รีเฟรชข้อมูล
+      </button>
+    </div>
+    <div class="gold-stripe relative z-10"></div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+    <!-- Volunteer Info -->
+    <section class="bg-white rounded-2xl shadow-sm border-2 border-amber-200/80 p-4 space-y-3">
+      <div class="text-sm font-bold text-rose-700">🎅 1. ระบุข้อมูล อสม. ผู้ตรวจสอบ (กรอกครั้งเดียว ระบบจำไว้ให้)</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div>
+          <label for="osmTeamSelect" class="block text-xs font-semibold text-slate-600 mb-1">ทีม</label>
+          <select id="osmTeamSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+            <option value="">-- กำลังโหลด --</option>
+          </select>
+        </div>
+        <div>
+          <label for="osmCommSelect" class="block text-xs font-semibold text-slate-600 mb-1">ชุมชนของ อสม.</label>
+          <select id="osmCommSelect" disabled class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-rose-500">
+            <option value="">-- เลือกทีมก่อน --</option>
+          </select>
+        </div>
+        <div>
+          <label for="osmNameInput" class="block text-xs font-semibold text-slate-600 mb-1">ชื่อ อสม.</label>
+          <input id="osmNameInput" type="text" placeholder="เช่น อสม.สมศรี" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary KPIs -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="bg-gradient-to-b from-amber-50 to-white rounded-2xl shadow-sm border border-amber-200 p-3 text-center">
+        <div class="text-xs text-amber-800 font-semibold">🔔 รอตรวจสอบ</div>
+        <div id="countPending" class="text-2xl font-bold text-amber-600 mt-0.5">-</div>
+      </div>
+      <div class="bg-gradient-to-b from-emerald-50 to-white rounded-2xl shadow-sm border border-emerald-200 p-3 text-center">
+        <div class="text-xs text-emerald-800 font-semibold">🎄 พบตัวแล้ว</div>
+        <div id="countFound" class="text-2xl font-bold text-emerald-600 mt-0.5">-</div>
+      </div>
+      <div class="bg-gradient-to-b from-sky-50 to-white rounded-2xl shadow-sm border border-sky-200 p-3 text-center">
+        <div class="text-xs text-sky-800 font-semibold">❄️ รอทีมอื่นตรวจ</div>
+        <div id="countUnknown" class="text-2xl font-bold text-sky-600 mt-0.5">-</div>
+      </div>
+      <div class="bg-gradient-to-b from-rose-50 to-white rounded-2xl shadow-sm border border-rose-200 p-3 text-center">
+        <div class="text-xs text-rose-800 font-semibold">🎁 นอกเขตทั้งหมด</div>
+        <div id="countOutside" class="text-2xl font-bold text-rose-600 mt-0.5">-</div>
+      </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="relative sm:col-span-2">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="ค้นหาชื่อ, นามสกุล, บ้านเลขที่ หรือลำดับ..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+        <div>
+          <select id="teamFilterSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+            <option value="">กรองทีมที่พบ: ทุกทีม</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="filterTabs" class="flex flex-wrap gap-2">
+        <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">ทั้งหมด</button>
+        <button type="button" data-filter="pending" class="filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">รอตรวจสอบ</button>
+        <button type="button" data-filter="found" class="filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">พบตัวแล้ว</button>
+        <button type="button" data-filter="unknown" class="filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">รอทีมอื่นตรวจ</button>
+        <button type="button" data-filter="outside" class="filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">นอกเขตทั้งหมด</button>
+      </div>
+    </section>
+
+    <div id="resultInfo" class="text-xs text-slate-500 px-1">กำลังโหลดรายชื่อจาก Google Sheets...</div>
+
+    <!-- List -->
+    <section id="personList" class="space-y-3"></section>
+
+    <!-- Load More -->
+    <div id="loadMoreWrap" class="hidden text-center pt-2">
+      <button id="loadMoreBtn" type="button" class="px-6 py-2.5 rounded-xl bg-white border border-amber-300 text-slate-700 font-semibold text-sm hover:bg-amber-50 shadow-sm transition">
+        แสดงรายชื่อเพิ่มเติม
+      </button>
+    </div>
+  </main>
+
+  <!-- Address Modal -->
+  <div id="addressModal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-rose-600 to-emerald-600 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-amber-100">🎄 ยืนยันพบตัวและกรอกที่อยู่ปัจจุบัน</div>
+          <h2 id="modalPersonName" class="text-lg font-bold leading-tight mt-0.5"></h2>
+        </div>
+        <button id="closeModalBtn" type="button" class="text-white/80 hover:text-white p-1 rounded-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addressForm" class="p-5 space-y-3.5 overflow-y-auto">
+        <div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          บ้านเลขที่เดิมในระบบ: <span id="modalOldAddress" class="font-semibold text-slate-700"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modalTeamSelect" class="block text-sm font-semibold text-slate-700 mb-1">
+              ทีมที่รับผิดชอบ <span class="text-rose-500">*</span>
+            </label>
+            <select id="modalTeamSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">-- เลือกทีม --</option>
+            </select>
+          </div>
+          <div>
+            <label for="modalCommSelect" class="block text-sm font-semibold text-slate-700 mb-1">
+              ชุมชนปัจจุบัน <span class="text-rose-500">*</span>
+            </label>
+            <select id="modalCommSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">-- เลือกชุมชน --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputHouseNo" class="block text-sm font-semibold text-slate-700 mb-1">
+              บ้านเลขที่ปัจจุบัน <span class="text-rose-500">*</span>
+            </label>
+            <input id="inputHouseNo" type="text" required placeholder="เช่น 25/2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="inputRoad" class="block text-sm font-semibold text-slate-700 mb-1">ถนน</label>
+            <input id="inputRoad" type="text" placeholder="เช่น สิงหวัฒน์" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputSoi" class="block text-sm font-semibold text-slate-700 mb-1">ซอย</label>
+            <input id="inputSoi" type="text" placeholder="ถ้าไม่มีเว้นว่างได้" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="inputNote" class="block text-sm font-semibold text-slate-700 mb-1">หมายเหตุ (ถ้ามี)</label>
+            <input id="inputNote" type="text" placeholder="เช่น บ้านเช่า, เบอร์ติดต่อ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" id="cancelModalBtn" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">
+            ยกเลิก
+          </button>
+          <button id="submitAddressBtn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-sm transition">
+            บันทึกข้อมูล
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-[92vw] text-center"></div>
+
+  <script>
+    // >>> วางลิงก์ Web App (.../exec) ของ Google Apps Script ตรงนี้ <<<
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwXJ_GRGpFj_QqAuMBZIW8vbX0p1BizwAbcZx48EmGKJ0QQ6xI2Li0NVLgUai9tyBJb/exec';
+
+    const PAGE_SIZE = 40;
+    let teams = [];
+    let communitiesByTeam = {};
+    let people = [];
+    let activeFilter = 'all';
+    let teamFilter = '';
+    let searchQuery = '';
+    let visibleLimit = PAGE_SIZE;
+    let editingRowNumber = null;
+    let isSaving = false;
+    let toastTimer = null;
+
+    const osmTeamSelect = document.getElementById('osmTeamSelect');
+    const osmCommSelect = document.getElementById('osmCommSelect');
+    const osmNameInput = document.getElementById('osmNameInput');
+    const teamFilterSelect = document.getElementById('teamFilterSelect');
+    const modalTeamSelect = document.getElementById('modalTeamSelect');
+    const modalCommSelect = document.getElementById('modalCommSelect');
+    const personListEl = document.getElementById('personList');
+    const resultInfoEl = document.getElementById('resultInfo');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const searchInput = document.getElementById('searchInput');
+    const addressModal = document.getElementById('addressModal');
+    const addressForm = document.getElementById('addressForm');
+    const submitAddressBtn = document.getElementById('submitAddressBtn');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg, isError) {
+      toastEl.textContent = msg;
+      toastEl.className = isError
+        ? 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-rose-700 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-[92vw] text-center'
+        : 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-[92vw] text-center';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fillCommunities(selectEl, team, selectedValue) {
+      const list = communitiesByTeam[team] || [];
+      if (!team || list.length === 0) {
+        selectEl.disabled = true;
+        selectEl.classList.add('bg-slate-50');
+        selectEl.innerHTML = '<option value="">-- เลือกทีมก่อน --</option>';
+        return;
+      }
+      selectEl.disabled = false;
+      selectEl.classList.remove('bg-slate-50');
+      selectEl.innerHTML = '<option value="">-- เลือกชุมชน --</option>' +
+        list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (selectedValue && list.includes(selectedValue)) {
+        selectEl.value = selectedValue;
+      }
+    }
+
+    function populateTeamDropdowns() {
+      const teamOptions = '<option value="">-- เลือกทีม --</option>' +
+        teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      osmTeamSelect.innerHTML = teamOptions;
+      modalTeamSelect.innerHTML = teamOptions;
+
+      teamFilterSelect.innerHTML = '<option value="">กรองทีมที่พบ: ทุกทีม</option>' +
+        teams.map(t => `<option value="${escapeHtml(t)}">เฉพาะที่พบใน ${escapeHtml(t)}</option>`).join('');
+
+      try {
+        const savedTeam = localStorage.getItem('ncd7_osm_team') || '';
+        const savedComm = localStorage.getItem('ncd7_osm_comm') || '';
+        const savedName = localStorage.getItem('ncd7_osm_name') || '';
+        if (savedTeam && communitiesByTeam[savedTeam]) {
+          osmTeamSelect.value = savedTeam;
+          fillCommunities(osmCommSelect, savedTeam, savedComm);
+        }
+        if (savedName) osmNameInput.value = savedName;
+      } catch (e) {}
+    }
+
+    function getSelectedOsm() {
+      const osmTeam = osmTeamSelect.value.trim();
+      const osmCommunity = osmCommSelect.value.trim();
+      const osmName = osmNameInput.value.trim();
+      if (!osmTeam || !osmCommunity || !osmName) {
+        showToast('กรุณาเลือกทีม ชุมชน และพิมพ์ชื่อ อสม. ด้านบนให้ครบก่อนครับ', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return null;
+      }
+      return { osmTeam, osmCommunity, osmName };
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === activeFilter;
+        btn.className = active
+          ? 'filter-btn px-3.5 py-1.5 rounded-full text-sm font-semibold bg-rose-600 text-white shadow-sm transition'
+          : 'filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-amber-50 text-slate-700 border border-amber-200/80 hover:bg-amber-100 transition';
+      });
+    }
+
+    function render() {
+      updateFilterButtons();
+
+      document.getElementById('countPending').textContent = people.filter(p => p.status === 'pending').length;
+      document.getElementById('countFound').textContent = people.filter(p => p.status === 'found').length;
+      document.getElementById('countUnknown').textContent = people.filter(p => p.status === 'unknown').length;
+      document.getElementById('countOutside').textContent = people.filter(p => p.status === 'outside').length;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = people.filter(p => {
+        if (activeFilter !== 'all' && p.status !== activeFilter) return false;
+        if (teamFilter && p.assignedTeam !== teamFilter) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.oldAddress.toLowerCase().includes(q) ||
+          p.seq.toLowerCase().includes(q) ||
+          (p.assignedTeam && p.assignedTeam.toLowerCase().includes(q)) ||
+          (p.community && p.community.toLowerCase().includes(q))
+        );
+      });
+
+      const shown = filtered.slice(0, visibleLimit);
+      resultInfoEl.textContent = `พบ ${filtered.length} รายชื่อ (แสดง ${shown.length} รายการ จากทั้งหมด ${people.length} รายชื่อ)`;
+
+      if (filtered.length > visibleLimit) {
+        loadMoreWrap.classList.remove('hidden');
+        loadMoreBtn.textContent = `แสดงเพิ่มอีก (เหลืออีก ${filtered.length - visibleLimit} รายชื่อ)`;
+      } else {
+        loadMoreWrap.classList.add('hidden');
+      }
+
+      if (shown.length === 0) {
+        personListEl.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">ไม่พบรายชื่อที่ตรงกับเงื่อนไข</div>';
+        return;
+      }
+
+      personListEl.innerHTML = shown.map(p => {
+        let badge = '<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">รอตรวจสอบ</span>';
+        let borderClass = 'border-slate-200';
+        if (p.status === 'found') {
+          badge = `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">อยู่${escapeHtml(p.assignedTeam)}</span>`;
+          borderClass = 'border-emerald-300 bg-emerald-50/30';
+        } else if (p.status === 'unknown') {
+          badge = '<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">รอทีมอื่นตรวจ</span>';
+          borderClass = 'border-sky-200 bg-sky-50/20';
+        } else if (p.status === 'outside') {
+          badge = '<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">นอกเขตทั้งหมด</span>';
+          borderClass = 'border-slate-200 opacity-80';
+        }
+
+        const ageText = p.age ? `อายุ ${escapeHtml(p.age)} ปี` : 'ไม่ระบุอายุ';
+
+        let detailHtml = '';
+        if (p.status === 'found') {
+          const addrParts = [
+            p.houseNo ? `บ้านเลขที่ ${escapeHtml(p.houseNo)}` : '',
+            p.road ? `ถ.${escapeHtml(p.road)}` : '',
+            p.soi ? `ซ.${escapeHtml(p.soi)}` : '',
+            p.community ? `ชุมชน${escapeHtml(p.community)}` : '',
+            p.assignedTeam ? `(${escapeHtml(p.assignedTeam)})` : ''
+          ].filter(Boolean);
+          detailHtml = `
+            <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900 space-y-1">
+              <div class="font-semibold">ที่อยู่ปัจจุบัน: ${addrParts.join(' ')}</div>
+              ${p.note ? `<div class="text-xs text-emerald-800">หมายเหตุ: ${escapeHtml(p.note)}</div>` : ''}
+              <div class="text-xs text-emerald-700">ยืนยันโดย: ${escapeHtml(p.checkedBy)}</div>
+            </div>`;
+        } else if (p.status === 'unknown') {
+          detailHtml = `
+            <div class="mt-2.5 p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900">
+              <span class="font-semibold">แจ้งไม่ทราบแล้วโดย:</span> ${escapeHtml(p.unknownBy.join(', '))}
+            </div>`;
+        } else if (p.status === 'outside') {
+          detailHtml = `
+            <div class="mt-2.5 text-xs text-slate-500">
+              ยืนยันอยู่นอกเขตทั้ง 7 ทีม โดย: ${escapeHtml(p.checkedBy)}
+            </div>`;
+        }
+
+        let actionsHtml = '';
+        if (p.status === 'pending' || p.status === 'unknown') {
+          actionsHtml = `
+            <div class="mt-3.5 space-y-2">
+              <button type="button" data-action="found" data-row="${p.rowNumber}" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+                ใช่ (ระบุทีมและกรอกที่อยู่)
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-action="unknown" data-row="${p.rowNumber}" class="py-2 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-sm transition">
+                  ไม่ทราบ / ไม่ใช่ทีมนี้
+                </button>
+                <button type="button" data-action="outside" data-row="${p.rowNumber}" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                  อยู่นอกเขตทั้งหมด
+                </button>
+              </div>
+            </div>`;
+        } else if (p.status === 'found') {
+          actionsHtml = `
+            <div class="mt-3 flex gap-2">
+              <button type="button" data-action="found" data-row="${p.rowNumber}" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-300 text-emerald-700 hover:bg-emerald-50 transition">แก้ไขที่อยู่</button>
+              <button type="button" data-action="reset" data-row="${p.rowNumber}" class="text-xs font-medium px-3 py-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition">คืนสถานะ</button>
+            </div>`;
+        } else {
+          actionsHtml = `
+            <div class="mt-3 flex gap-2">
+              <button type="button" data-action="found" data-row="${p.rowNumber}" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-300 text-emerald-700 hover:bg-emerald-50 transition">เปลี่ยนเป็น พบตัวแล้ว</button>
+              <button type="button" data-action="reset" data-row="${p.rowNumber}" class="text-xs font-medium px-3 py-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition">คืนสถานะ</button>
+            </div>`;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border ${borderClass} p-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">${escapeHtml(p.seq)}. ${escapeHtml(p.name)}</h3>
+                <div class="text-xs text-slate-500 mt-0.5">${ageText}</div>
+              </div>
+              <div class="shrink-0">${badge}</div>
+            </div>
+            <div class="mt-2 text-sm text-slate-700 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+              <span class="text-slate-500">บ้านเลขที่เดิม:</span>
+              <span class="font-medium">${escapeHtml(p.oldAddress)}</span>
+            </div>
+            ${detailHtml}
+            ${actionsHtml}
+          </article>`;
+      }).join('');
+    }
+
+    function openAddressModal(rowNumber) {
+      const osm = getSelectedOsm();
+      if (!osm) return;
+      const person = people.find(p => p.rowNumber === rowNumber);
+      if (!person) return;
+
+      editingRowNumber = rowNumber;
+      document.getElementById('modalPersonName').textContent = `${person.seq}. ${person.name}`;
+      document.getElementById('modalOldAddress').textContent = person.oldAddress || '-';
+
+      const defaultTeam = person.assignedTeam || osm.osmTeam;
+      const defaultComm = person.community || (defaultTeam === osm.osmTeam ? osm.osmCommunity : '');
+      modalTeamSelect.value = defaultTeam;
+      fillCommunities(modalCommSelect, defaultTeam, defaultComm);
+
+      document.getElementById('inputHouseNo').value = person.houseNo || (person.oldAddress !== '-' ? person.oldAddress : '');
+      document.getElementById('inputRoad').value = person.road || '';
+      document.getElementById('inputSoi').value = person.soi || '';
+      document.getElementById('inputNote').value = person.note || '';
+
+      addressModal.classList.remove('hidden');
+      addressModal.classList.add('flex');
+    }
+
+    function closeAddressModal() {
+      addressModal.classList.add('hidden');
+      addressModal.classList.remove('flex');
+      editingRowNumber = null;
+    }
+
+    async function submitAction(payload, successMsg, celebrate) {
+      if (isSaving) return;
+      isSaving = true;
+      submitAddressBtn.disabled = true;
+      showToast('กำลังบันทึกลง Google Sheets...');
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const res = await resp.json();
+        if (!res || !res.ok || !res.updated) {
+          throw new Error((res && res.error) || 'ไม่สามารถบันทึกได้');
+        }
+        const idx = people.findIndex(p => p.rowNumber === res.updated.rowNumber);
+        if (idx !== -1) {
+          people[idx] = { ...people[idx], ...res.updated };
+        }
+        closeAddressModal();
+        render();
+        if (celebrate && typeof confetti === 'function') {
+          confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 }, colors: ['#dc2626', '#10b981', '#f59e0b'] });
+        }
+        showToast(successMsg);
+      } catch (err) {
+        showToast('บันทึกไม่สำเร็จ: ' + (err.message || err), true);
+      } finally {
+        isSaving = false;
+        submitAddressBtn.disabled = false;
+      }
+    }
+
+    async function loadData() {
+      resultInfoEl.textContent = 'กำลังโหลดรายชื่อจาก Google Sheets...';
+      try {
+        const resp = await fetch(API_URL + '?api=1');
+        const json = await resp.json();
+        if (!json || !json.ok || !json.data) {
+          throw new Error((json && json.error) || 'โหลดข้อมูลไม่สำเร็จ');
+        }
+        teams = json.data.teams || [];
+        communitiesByTeam = json.data.communitiesByTeam || {};
+        people = json.data.people || [];
+        populateTeamDropdowns();
+        render();
+      } catch (err) {
+        resultInfoEl.textContent = 'โหลดข้อมูลไม่สำเร็จ: ' + (err.message || err);
+        showToast('โหลดข้อมูลไม่สำเร็จ กรุณาลองรีเฟรชใหม่', true);
+      }
+    }
+
+    osmTeamSelect.addEventListener('change', () => {
+      const t = osmTeamSelect.value;
+      fillCommunities(osmCommSelect, t, '');
+      try {
+        localStorage.setItem('ncd7_osm_team', t);
+        localStorage.removeItem('ncd7_osm_comm');
+      } catch (e) {}
+    });
+
+    osmCommSelect.addEventListener('change', () => {
+      try { localStorage.setItem('ncd7_osm_comm', osmCommSelect.value); } catch (e) {}
+    });
+
+    osmNameInput.addEventListener('input', () => {
+      try { localStorage.setItem('ncd7_osm_name', osmNameInput.value.trim()); } catch (e) {}
+    });
+
+    modalTeamSelect.addEventListener('change', () => {
+      fillCommunities(modalCommSelect, modalTeamSelect.value, '');
+    });
+
+    teamFilterSelect.addEventListener('change', () => {
+      teamFilter = teamFilterSelect.value;
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    personListEl.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const rowNumber = Number(btn.dataset.row);
+      if (action === 'found') {
+        openAddressModal(rowNumber);
+        return;
+      }
+      const osm = getSelectedOsm();
+      if (!osm) return;
+      const person = people.find(p => p.rowNumber === rowNumber);
+      const nameLabel = person ? person.name : '';
+
+      if (action === 'unknown') {
+        submitAction({ rowNumber, action: 'unknown', ...osm }, `บันทึก "${nameLabel}" เป็นรอทีมอื่นตรวจแล้ว`, false);
+      } else if (action === 'outside') {
+        submitAction({ rowNumber, action: 'outside', ...osm }, `บันทึก "${nameLabel}" ว่าอยู่นอกเขตทั้งหมดแล้ว`, false);
+      } else if (action === 'reset') {
+        submitAction({ rowNumber, action: 'reset', ...osm }, `คืนสถานะ "${nameLabel}" เป็นรอตรวจสอบแล้ว`, false);
+      }
+    });
+
+    addressForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!editingRowNumber) return;
+      const osm = getSelectedOsm();
+      if (!osm) return;
+      const person = people.find(p => p.rowNumber === editingRowNumber);
+      submitAction({
+        rowNumber: editingRowNumber,
+        action: 'found',
+        ...osm,
+        assignedTeam: modalTeamSelect.value.trim(),
+        community: modalCommSelect.value.trim(),
+        houseNo: document.getElementById('inputHouseNo').value.trim(),
+        road: document.getElementById('inputRoad').value.trim(),
+        soi: document.getElementById('inputSoi').value.trim(),
+        note: document.getElementById('inputNote').value.trim()
+      }, `🎄 บันทึกข้อมูลของ "${person ? person.name : ''}" เรียบร้อยแล้ว`, true);
+    });
+
+    document.getElementById('filterTabs').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      render();
+    });
+
+    loadMoreBtn.addEventListener('click', () => {
+      visibleLimit += PAGE_SIZE;
+      render();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadData);
+    document.getElementById('closeModalBtn').addEventListener('click', closeAddressModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeAddressModal);
+    addressModal.addEventListener('click', e => {
+      if (e.target === addressModal) closeAddressModal();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
